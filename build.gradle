@@ -18,12 +18,13 @@ repositories {
 }
 
 dependencies {
+    testImplementation 'org.testng:testng:7.9.0'
 
-    testImplementation 'org.testng:testng:6.9.10'
+    // Jackson
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.17.2'
 
-    // https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java
+    // Selenium
     implementation 'org.seleniumhq.selenium:selenium-java:4.21.0'
-
 }
 
 buildDir = 'build'
@@ -32,6 +33,9 @@ test {
     useTestNG() {
         useDefaultListeners = true // generates the test report
         suites "src/test/resources/testng.xml"
+            dependsOn assemble
+    mustRunAfter clean
+
     }
 
     afterSuite { desc, result ->
@@ -71,9 +75,4 @@ tasks.withType(Checkstyle) {
             xml.required = true
             html.required = false
         }
-}
-
-test {
-    dependsOn assemble
-    mustRunAfter clean
 }
